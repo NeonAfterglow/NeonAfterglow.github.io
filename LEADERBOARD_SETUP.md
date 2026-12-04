@@ -66,10 +66,15 @@ How it works:
   `ID_SALT` in `account_config.gd` after release, or everyone gets locked out.
 - **Cloud save:** one Talo save per account (named `progress`) holding the whole `save.cfg`
   (levels, times, coins, skins, themes, achievements, settings) and `weekly.cfg` (weekly times and
-  claimed rewards), plus a revision number. Uploads 6 s after the last change, and when the app
-  goes to the background. The phone checks for a newer copy at start-up, at sign-in and when the
-  app comes back (at most once a minute). A newer copy reloads the game, so it waits while a level
-  is being played.
+  claimed rewards), plus a revision number. Uploads 3 s after a change (at most 10 s while saves
+  keep coming), when leaving a level and when the app goes to the background. Checks for a newer
+  copy at start-up, sign-in, when the app comes back to the front, when leaving a level, and every
+  30 s in the menus. A newer copy reloads the game, so it waits while a level is being played.
+- **One device at a time (Talo limit):** Talo keeps a single session per account; every sign-in,
+  and every session refresh (each start-up and every 15 minutes of play), signs the other devices
+  out. A signed-out device keeps its progress and pops up SIGN IN with the email filled in; after
+  the password, its changes are merged into the cloud copy. Lifting this would mean moving
+  accounts (and leaderboards) off Talo, e.g. to Firebase.
 - **Conflicts** (played offline on two phones, or a guest with progress signs in): the copies are
   merged so nothing is lost: faster best time, every unlock and owned item, larger counters, and
   coins = cloud + what this phone earned or spent since the last sync. Settings follow the cloud.
@@ -99,8 +104,9 @@ Test (any build; accounts work from the editor):
 2. Earn some coins, wait 10 s, then in the dashboard check the save's `rev` went up.
 3. Sign out: the phone goes back to a fresh start. Sign in again: everything comes back.
 4. Uninstall and reinstall (or delete the game's `user://` folder), sign in: everything comes back.
-5. Two devices (phone + editor): play on one, then open the game on the other and sign in or
-   bring it back to the foreground: the progress appears. Try airplane mode on one while playing
+5. Two devices (phone + editor): play on one, go back to the menu, wait ~10 s, then sign in on
+   the other: the progress appears. Switch back to the first: it asks for the password (that's
+   the one-device limit) and then shows the latest progress. Try airplane mode on one while playing
    on both, then reconnect: nothing is lost and coins add up.
 6. Forgot password: the email with the code arrives (check spam), the new password works.
 7. Delete account with a wrong password (refused, the save comes back), then the right one.
@@ -168,7 +174,11 @@ Test without waiting a week (debug builds only, in `leaderboard_config.gd`):
 Code: `Scripts/Core/reminders.gd` (autoload `Reminders`). One local notification is kept
 scheduled for **6 pm the player's time on the first evening of each new week** (`NOTIFY_LOCAL_HOUR`):
 "New weekly challenge! ... Last week's results are in. See your rank and claim your coins!" Tapping
-it opens the weekly board. The phone asks for permission the first time the WEEKLY tab is opened.
+it opens the weekly board. Asking for permission: once, back in the menus after the player
+finishes level 3 (the end of the tutorial, `NOTIFY_OFFER_AFTER_LEVEL`) or plays a weekly level,
+the game explains the reminders (`Scripts/UI/reminder_prompt.gd`: YES, REMIND ME / NO THANKS).
+Only YES shows the phone's own prompt, so NO THANKS doesn't burn iOS's one-time prompt. Opening
+the WEEKLY tab before that asks directly. Not at first launch on purpose.
 Settings has a "Weekly reminders: ON/OFF" button. Local notifications send no data anywhere.
 
 Until the plugin is installed this does nothing (and the Settings button stays hidden).
@@ -179,7 +189,8 @@ Until the plugin is installed this does nothing (and the Settings button stays h
 2. **Project Settings > Plugins**: enable it. For iOS, also enable it in the iOS export preset.
 3. Android's status-bar icon is the game's own (a triangle with a ring), already in the project.
 4. Test on a phone with a **debug** build (Godot's one-click deploy), not the editor. Set
-   `DEBUG_NOTIFY_SECONDS := 60` in `leaderboard_config.gd`, open the WEEKLY tab, allow
+   `DEBUG_NOTIFY_SECONDS := 60` in `leaderboard_config.gd`, finish level 3 (or open the WEEKLY
+   tab), tap YES, allow
    notifications, put the game in the background and wait a minute. Release builds ignore it.
    The status-bar icon is `assets/NotificationSchedulerPlugin/android/drawable/ic_notification_haven.xml`
    (if you reinstall the plugin, keep this file).
