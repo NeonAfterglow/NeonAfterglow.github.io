@@ -48,6 +48,7 @@ document.querySelectorAll('.copy-email').forEach(function (b) {
 """
 
 
+ARIA_CURRENT = ' aria-current="page"'
 NAV = [("index.html", "Home"), ("games.html", "Games"), ("contact.html", "Contact")]
 
 
@@ -76,7 +77,7 @@ def head(title, desc, image="assets/gh-feature.jpg", path=""):
 
 def header(current):
     links = "\n".join(
-        f'\t\t\t<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
+        f'\t\t\t<a href="{href}"{ARIA_CURRENT if href == current else ""}>{label}</a>'
         for href, label in NAV)
     return f"""<header class="site-header">
 	<div class="wrap">
@@ -127,7 +128,7 @@ page("index.html", "Neon Afterglow: Indie games that glow",
 		<div>
 			<span class="eyebrow">Independent game studio</span>
 			<h1 class="neon"><span class="glow-cyan">Neon</span> <span class="line2 glow-pink">Afterglow</span></h1>
-			<p class="lead">Bright, fast, one-tap games you can pick up when you're bored and put down when you're hooked.</p>
+			<p class="lead">Bright, fast, one-tap games you can pick up when you're bored and never put down.</p>
 			<div class="btns">
 				<a class="btn" href="geometrical-haven.html">Play Geometrical Haven</a>
 				<a class="btn ghost" href="contact.html">Get in touch</a>
@@ -145,7 +146,7 @@ page("index.html", "Neon Afterglow: Indie games that glow",
 			<a class="art" href="geometrical-haven.html"><img src="assets/gh-feature.jpg" alt="Geometrical Haven: a neon triangle launcher inside an orbit ring, with the ball streaking out"></a>
 			<div class="info">
 				{GH_TAGS}
-				<p>A neon speed-run where every shape moves you differently. Launch from triangles, swing around circles, ride rails and race the clock for gold.</p>
+				<p>A neon, geometrical styled speed-run game. Launch from triangles, swing around circles, ride rails and race the clock for the gold medal.</p>
 				<div class="btns" style="margin-top:12px">
 					<a class="btn pink" href="geometrical-haven.html">See the game</a>
 				</div>
@@ -160,8 +161,8 @@ page("index.html", "Neon Afterglow: Indie games that glow",
 		<h2 class="neon glow-pink">Games that glow</h2>
 		<div class="cards" style="margin-top:24px">
 			<div class="card"><div class="ico">⚡</div><h3>One tap to play</h3><p>Simple controls, instant restarts and short levels, made for quick breaks on your phone.</p></div>
-			<div class="card"><div class="ico">🌌</div><h3>Neon everything</h3><p>Glowing shapes, speed trails and synthwave colour, with themes and skins to make it yours.</p></div>
-			<div class="card"><div class="ico">🏁</div><h3>Easy to learn, hard to master</h3><p>Anyone can finish a level. Shaving off the last tenth of a second for gold is another story.</p></div>
+			<div class="card"><div class="ico">🌌</div><h3>Neon everything</h3><p>Glowing shapes and trails with themes and skins to make it yours.</p></div>
+			<div class="card"><div class="ico">🏁</div><h3>Easy to learn, hard to master</h3><p>Anybody can finish a level, but shaving off the last tenth of a second for gold? That's a different story.</p></div>
 		</div>
 	</div>
 </section>
@@ -171,7 +172,7 @@ page("index.html", "Neon Afterglow: Indie games that glow",
 		<div>
 			<span class="eyebrow">About</span>
 			<h2 class="neon glow-cyan">Who we are</h2>
-			<p>Neon Afterglow is a one-person indie studio from Alberta, Canada, run by Chase Pelechytik. Every game is designed, built and tuned by hand, from the physics to the medal times.</p>
+			<p>Neon Afterglow is a one-person indie studio from Alberta, Canada, run by Chase Pelechytik. Every game is designed, built and tuned by hand.</p>
 		</div>
 		<div class="panel">
 			<h3 class="glow-gold">🧪 Testers wanted</h3>
@@ -214,7 +215,8 @@ page("games.html", "Games | Neon Afterglow",
 
 # ------------------------------------------------------------------ geometrical haven
 SHOTS = [("title", "Title screen"), ("gameplay", "Launch from triangles"), ("results", "Race for gold"),
-         ("store", "Skins and themes"), ("levels", "10 neon levels")]
+         ("worlds", "Two worlds to clear"), ("levels", "20 neon levels"), ("store", "Ball skins"),
+         ("themes", "Themes")]
 shots = "\n".join(f'\t\t\t<figure><img src="assets/shots/{f}.jpg" alt="{c}" loading="lazy" width="540" height="1170"><figcaption>{c}</figcaption></figure>' for f, c in SHOTS)
 LEVELS = ["Shape School", "Red Means Dead", "Pick a Lane", "First Climb", "Spin Cycle",
           "Rail Yard", "Bank Shots", "Sludge Run", "Gauntlet", "Overdrive"]
@@ -231,7 +233,7 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 				{GH_TAGS}
 			</div>
 		</div>
-		<p class="lead" style="margin-top:20px">Bored? Race the clock through glowing neon levels in a one-tap speed-run game that's easy to pick up and hard to master. Find the fastest route to the finish, then come back and do it faster.</p>
+		<p class="lead" style="margin-top:20px">Bored? Race the clock through glowing neon levels in a one-tap speed-run game that's easy to pick up and hard to master. Find a route to the finish line, then retry it later and do it faster.</p>
 		<div class="btns">
 			<a class="btn pink" href="#play">How to play it</a>
 			<a class="btn ghost" href="#features">Features</a>
@@ -250,8 +252,8 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 
 <section id="features">
 	<div class="wrap">
-		<span class="eyebrow">Shapes that move you</span>
-		<h2 class="neon glow-pink">Every shape is a move</h2>
+		<span class="eyebrow">QUICK SHAPE GUIDE</span>
+		<h2 class="neon glow-pink">Every shape is different</h2>
 		<div class="cards" style="margin-top:24px">
 			<div class="card"><div class="ico">🔺</div><h3>Triangles</h3><p>Snap in, then tap to launch toward your finger.</p></div>
 			<div class="card"><div class="ico">⭕</div><h3>Circles</h3><p>Get caught in orbit, tap to reverse, fly off with a speed boost.</p></div>
@@ -300,13 +302,14 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 """, current="games.html")
 
 # ------------------------------------------------------------------ contact
+BUG_BODY = "Phone model:\nWhat happened:\n"
 page("contact.html", "Contact | Neon Afterglow",
      "Contact Neon Afterglow: support, testing, press and business.",
      f"""<section>
 	<div class="wrap">
 		<span class="eyebrow">Say hi</span>
 		<h1 class="neon glow-pink" style="font-size:clamp(2.2rem,6vw,3.6rem)">Contact</h1>
-		<p class="lead">Questions, bugs, ideas or just your best time on Overdrive: we read everything.</p>
+		<p class="lead">Questions, bugs, and ideas. We read everything, and will typically get back within 5 buisness days.</p>
 
 		<div class="panel" style="margin-top:28px">
 			<p style="color:var(--dim);margin:0 0 6px">Email</p>
@@ -324,7 +327,7 @@ page("contact.html", "Contact | Neon Afterglow",
 			<div class="card">
 				<div class="ico">🐞</div><h3>Support and bugs</h3>
 				<p>Tell us your phone model and what happened. A screenshot helps a lot.</p>
-				{email_btns("Geometrical Haven support", "Phone model:\nWhat happened:\n", label="Report a bug")}
+				{email_btns("Geometrical Haven support", BUG_BODY, label="Report a bug")}
 			</div>
 			<div class="card">
 				<div class="ico">📰</div><h3>Press and business</h3>
