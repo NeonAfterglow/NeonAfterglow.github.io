@@ -11,6 +11,7 @@ SITE = "https://neonafterglow.github.io"
 EMAIL = "neonafterglow06@gmail.com"
 PKG = "com.chasepelechytik.geometricalhaven"
 OUT = os.path.dirname(os.path.abspath(__file__))
+PLAY_URL = f"https://play.google.com/store/apps/details?id={PKG}"
 
 from urllib.parse import quote
 
@@ -114,7 +115,7 @@ def page(name, title, desc, body, current=None, image="assets/gh-feature.jpg"):
 
 
 GH_TAGS = """<div class="tags">
-					<span class="tag live">● IN TESTING</span>
+					<span class="tag live">● OUT NOW</span>
 					<span class="tag">ANDROID</span>
 					<span class="tag">FREE</span>
 					<span class="tag">ARCADE</span>
@@ -175,9 +176,9 @@ page("index.html", "Neon Afterglow: Indie games that glow",
 			<p>Neon Afterglow is a one-person indie studio from Alberta, Canada, run by Chase Pelechytik. Every game is designed, built and tuned by hand.</p>
 		</div>
 		<div class="panel">
-			<h3 class="glow-gold">🧪 Testers wanted</h3>
-			<p style="color:var(--dim)">Geometrical Haven is in closed testing on Google Play. Got an Android phone? Help it launch and play it before anyone else.</p>
-			<div class="btns" style="margin-top:12px"><a class="btn" href="contact.html#test">Join the test</a></div>
+			<h3 class="glow-gold">📱 Out now</h3>
+			<p style="color:var(--dim)">Geometrical Haven is free on Google Play. Thank you to everyone who tested it and helped it launch!</p>
+			<div class="btns" style="margin-top:12px"><a class="btn" href="{PLAY_URL}" target="_blank" rel="noopener">Get it on Google Play</a></div>
 		</div>
 	</div>
 </section>
@@ -197,10 +198,10 @@ page("games.html", "Games | Neon Afterglow",
 			<div class="info">
 				<h2 class="neon glow-pink" style="font-size:1.8rem">Geometrical Haven</h2>
 				{GH_TAGS}
-				<p>One-tap neon speed runs. Launch, orbit, ride rails and race for gold medals across 10 handcrafted levels.</p>
+				<p>One-tap neon speed runs. Launch, orbit, ride rails and race for gold medals across 20 handcrafted levels in two worlds.</p>
 				<div class="btns" style="margin-top:12px">
 					<a class="btn pink" href="geometrical-haven.html">Learn more</a>
-					<a class="btn ghost" href="contact.html#test">Join the test</a>
+					<a class="btn ghost" href="{PLAY_URL}" target="_blank" rel="noopener">Get it on Google Play</a>
 				</div>
 			</div>
 		</div>
@@ -218,9 +219,19 @@ SHOTS = [("title", "Title screen"), ("gameplay", "Launch from triangles"), ("res
          ("worlds", "Two worlds to clear"), ("levels", "20 neon levels"), ("store", "Ball skins"),
          ("themes", "Themes")]
 shots = "\n".join(f'\t\t\t<figure><img src="assets/shots/{f}.jpg" alt="{c}" loading="lazy" width="540" height="1170"><figcaption>{c}</figcaption></figure>' for f, c in SHOTS)
-LEVELS = ["Shape School", "Red Means Dead", "Pick a Lane", "First Climb", "Spin Cycle",
-          "Rail Yard", "Bank Shots", "Sludge Run", "Gauntlet", "Overdrive"]
-levels = "".join(f"<span>{n}</span>" for n in LEVELS)
+WORLDS = [
+    ("World 1", "Shape School", "var(--cyan)",
+     ["Shape School", "Red Means Dead", "Pick a Lane", "First Climb", "Spin Cycle",
+      "Rail Yard", "Bank Shots", "Sludge Run", "Gauntlet", "Overdrive"]),
+    ("World 2", "The Factory", "var(--gold)",
+     ["Clock In", "Sorting Room", "Assembly Line", "Pressworks", "Boiler Room",
+      "Loading Dock", "Short Circuit", "Quality Control", "Foundry", "Final Shift"]),
+]
+LEVEL_COUNT = sum(len(w[3]) for w in WORLDS)
+levels = "".join(
+    f'<p style="margin:18px 0 10px;font-size:0.8rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:{color}">{num} · {name}</p>'
+    f'<div class="levels">' + "".join(f"<span>{n}</span>" for n in names) + "</div>"
+    for num, name, color, names in WORLDS)
 
 page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
      "Geometrical Haven: a one-tap neon speed-run game for Android. Launch, orbit, ride rails and race the clock for gold.",
@@ -271,17 +282,17 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 			<span class="eyebrow">What's inside</span>
 			<h2 class="neon glow-cyan">Built for speed</h2>
 			<ul class="list-check">
-				<li><strong>10 handcrafted levels</strong>, each with more than one path</li>
+				<li><strong>{LEVEL_COUNT} handcrafted levels</strong> across two worlds, each with more than one path</li>
 				<li><strong>Bronze, silver and gold</strong> medal times to beat</li>
-				<li><strong>27 achievements</strong>, each paying bonus coins</li>
+				<li><strong>32 achievements</strong>, each paying bonus coins</li>
 				<li><strong>Skins and themes</strong>: glowing balls with their own trails and sounds, and themes that restyle every level</li>
 				<li><strong>Quick sessions</strong>: short levels, instant restarts, plays offline</li>
 			</ul>
 		</div>
 		<div>
 			<span class="eyebrow">The levels</span>
-			<h2 class="neon glow-gold">From school to overdrive</h2>
-			<div class="levels">{levels}</div>
+			<h2 class="neon glow-gold">From school to the factory</h2>
+			{levels}
 		</div>
 	</div>
 </section>
@@ -290,10 +301,10 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 	<div class="wrap">
 		<div class="panel">
 			<span class="eyebrow">Availability</span>
-			<h2 class="neon glow-pink">Coming soon to Google Play</h2>
-			<p>Geometrical Haven is in <strong>closed testing</strong> on Google Play right now. You'll need an Android phone and a Google account to join. Send your Gmail address and you'll get the invite link.</p>
+			<h2 class="neon glow-pink">Out now on Google Play</h2>
+			<p>Geometrical Haven is <strong>free on Google Play</strong> for Android phones and tablets.</p>
 			<div class="btns">
-				<a class="btn pink" href="contact.html#test">Join the test</a>
+				<a class="btn pink" href="{PLAY_URL}" target="_blank" rel="noopener">Get it on Google Play</a>
 			</div>
 			<p style="color:var(--dim);font-size:.9rem;margin-top:18px">Free to play with ads. Optional ads give bonus coins. · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a> · <a href="delete-data.html">Delete your data</a></p>
 		</div>
@@ -304,25 +315,24 @@ page("geometrical-haven.html", "Geometrical Haven | Neon Afterglow",
 # ------------------------------------------------------------------ contact
 BUG_BODY = "Phone model:\nWhat happened:\n"
 page("contact.html", "Contact | Neon Afterglow",
-     "Contact Neon Afterglow: support, testing, press and business.",
+     "Contact Neon Afterglow: support, feedback, press and business.",
      f"""<section>
 	<div class="wrap">
 		<span class="eyebrow">Say hi</span>
 		<h1 class="neon glow-pink" style="font-size:clamp(2.2rem,6vw,3.6rem)">Contact</h1>
-		<p class="lead">Questions, bugs, and ideas. We read everything, and will typically get back within 5 buisness days.</p>
+		<p class="lead">Questions, bugs, and ideas. We read everything, and will typically get back within 5 business days.</p>
 
 		<div class="panel" style="margin-top:28px">
 			<p style="color:var(--dim);margin:0 0 6px">Email</p>
 			<a class="contact-big glow-cyan" href="mailto:{EMAIL}">{EMAIL}</a>
 			{email_btns("Hello from the website", label="Email us")}
-			<p style="color:var(--dim);margin:14px 0 0">We usually reply within a few days.</p>
 		</div>
 
 		<div class="cards" style="margin-top:18px">
-			<div class="card" id="test">
-				<div class="ico">🧪</div><h3>Become a tester</h3>
-				<p>Have an Android phone? Email your Gmail address with the subject <strong>"Tester"</strong>, and you'll get the invite link for Geometrical Haven's closed test.</p>
-				{email_btns("Tester", "Hi! I'd like to test Geometrical Haven. My Gmail is: ", label="Email to join")}
+			<div class="card" id="feedback">
+				<div class="ico">💡</div><h3>Ideas and feedback</h3>
+				<p>Got an idea for a level or shape, or a time you're proud of? Send it in. We read every one.</p>
+				{email_btns("Geometrical Haven feedback", label="Send feedback")}
 			</div>
 			<div class="card">
 				<div class="ico">🐞</div><h3>Support and bugs</h3>
@@ -380,10 +390,21 @@ def wrap_legal(name, title):
         body = re.search(r'<main class="legal">\n(.*)</main>', src, re.S).group(1)
     else:
         body = re.search(r"<body>\n(.*)</body>", src, re.S).group(1)
-    html = head(f"{title} | Neon Afterglow", f"{title} for Geometrical Haven by Neon Afterglow.") \
+    html = head(f"{title} | Neon Afterglow", f"{title} for Geometrical Haven by Neon Afterglow.", path=name) \
         + header("") + '<main class="legal">\n' + body + "</main>\n" + FOOTER
     open(path, "w").write(html)
     print("restyled", name)
+
+
+# ------------------------------------------------------------------ sitemap + robots
+SITEMAP_PAGES = ["", "games.html", "geometrical-haven.html", "contact.html",
+                 "privacy.html", "terms.html", "delete-data.html"]
+with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"\t<url><loc>{SITE}/{p}</loc></url>\n" for p in SITEMAP_PAGES) + "</urlset>\n")
+with open(os.path.join(OUT, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+print("wrote sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":

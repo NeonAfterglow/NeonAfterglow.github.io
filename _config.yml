@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) settings for the Neon Afterglow site.
+# Keep internal notes and the site generator off the public site.
+exclude:
+  - ADS_SETUP.md
+  - LEADERBOARD_SETUP.md
+  - build.py
